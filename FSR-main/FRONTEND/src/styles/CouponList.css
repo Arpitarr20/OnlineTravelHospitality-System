@@ -1,0 +1,27 @@
+.coupon-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-start;
+    margin: 0 auto;
+    max-width: 1200px;
+   }
+   .coupon-col {
+    flex: 0 0 calc(25% - 1rem); /* 4 columns */
+    box-sizing: border-box;
+   }
+   @media (max-width: 992px) {
+    .coupon-col {
+      flex: 0 0 calc(33.33% - 1rem);
+    }
+   }
+   @media (max-width: 768px) {
+    .coupon-col {
+      flex: 0 0 calc(50% - 1rem);
+    }
+   }
+   @media (max-width: 576px) {
+    .coupon-col {
+      flex: 0 0 100%;
+    }
+   }

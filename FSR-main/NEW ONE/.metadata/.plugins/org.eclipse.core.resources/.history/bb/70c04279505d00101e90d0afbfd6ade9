@@ -1,0 +1,5 @@
+package cts.promo.service;
+
+public class PromotionsServiceImpl {
+
+}

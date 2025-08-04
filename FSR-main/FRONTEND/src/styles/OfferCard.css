@@ -1,0 +1,29 @@
+.offer-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+  height: 100%;
+ }
+ .offer-card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-bottom: 1px solid #eee;
+ }
+ .offer-card .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+ }
+ .offer-card .card-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+ }
+ .offer-card .card-text {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+ }
+ .offer-card .badge {
+  font-size: 0.85rem;
+  padding: 5px 8px;
+ }

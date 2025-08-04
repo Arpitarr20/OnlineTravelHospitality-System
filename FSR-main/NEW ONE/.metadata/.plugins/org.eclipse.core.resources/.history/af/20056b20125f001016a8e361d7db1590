@@ -1,0 +1,83 @@
+package cts.promo.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import cts.promo.entity.PromotionsEntity;
+import cts.promo.model.PromotionsDto;
+import cts.promo.service.PromotionsService;
+import jakarta.validation.Valid;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/promotions")
+
+
+public class PromotionsController {
+    @Autowired
+    private PromotionsService promotionsService;
+
+    @GetMapping
+    public List<PromotionsEntity> getAllPromotions() {
+        return promotionsService.getAllPromotions();
+    }
+
+    @PostMapping
+    public PromotionsEntity createPromotion(@Valid @RequestBody PromotionsDto dto) {
+        return promotionsService.createPromotion(dto);
+    }
+
+    @GetMapping("/type/{type}")
+    public List<PromotionsEntity> getPromotionsByType(@PathVariable String type) {
+        return promotionsService.getPromotionsByType(type);
+
+    }
+    
+    @PutMapping("/{id}")
+    public PromotionsEntity updatePromotion(@PathVariable int id, @Valid @RequestBody PromotionsDto dto) {
+       return promotionsService.updatePromotion(id, dto);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletePromotion(@PathVariable int id) {
+       promotionsService.deletePromotion(id);
+       return ResponseEntity.noContent().build();
+    }
+    
+    @PostMapping(value = "", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<PromotionsEntity> createPromotionWithImage(
+    		@RequestPart("data") @Valid PromotionsDto dto,
+    		@RequestPart("image") MultiPartFile file) {
+    		
+    		System.out.println("Recieved: " + dto.toString());
+    		System.out.println("File: " + file.getOriginalFilename());
+    		
+    		String imageUrl = promotionsService.storeImage(file);
+    		dto.setUrl(imageUrl);
+    		PromotionsEntity created = promotionsService.createPromotion(dto);
+    		return ResponseEntity.ok(created);
+    }
+
+    @PutMapping(value ="/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+}

@@ -1,0 +1,26 @@
+.filter-button-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+ }
+ .filter-btn {
+  background-color: white;
+  border: 2px Solid #ffa500;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #ffa500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+ }
+ .filter-btn:hover {
+  background-color: #fff5e6;
+ }
+ .filter-btn.active {
+  background-color: #ffa500;
+  color: white;
+  border: 2px solid #ffa500;
+ }

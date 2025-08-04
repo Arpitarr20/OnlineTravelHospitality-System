@@ -1,0 +1,5 @@
+package cts.promo.exception;
+
+public class ResourceNotFoundException {
+
+}

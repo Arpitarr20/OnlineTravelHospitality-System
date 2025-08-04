@@ -1,0 +1,5 @@
+package cts.promo.repository;
+
+public class PromotionsRepository {
+
+}

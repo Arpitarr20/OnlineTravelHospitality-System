@@ -1,0 +1,11 @@
+.carousel-video {
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+   }
+
+.carousel-wrapper{
+    margin: 0 40px;
+    padding:20px;
+    border-radius: 12px;
+}

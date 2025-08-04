@@ -1,0 +1,5 @@
+package cts.promo.service;
+
+public interface PromotionsService {
+
+}
